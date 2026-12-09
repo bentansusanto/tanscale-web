@@ -59,6 +59,8 @@ const pricingPlans = [
       'Sekali bayar, akses file selamanya',
     ],
     cta: 'Ambil Paket Starter',
+    href: 'https://pay.doku.com/p-link/p/DlAx3wlfe4',
+    external: true,
     featured: false,
   },
   {
@@ -76,6 +78,8 @@ const pricingPlans = [
       'Dukungan peluncuran sampai siap terima order',
     ],
     cta: 'Pilih Paket Business',
+    href: '#kontak',
+    external: false,
     featured: true,
   },
   {
@@ -92,6 +96,8 @@ const pricingPlans = [
       'Strategi & eksekusi Marketing Ads fokus konversi',
     ],
     cta: 'Diskusi Paket Scale',
+    href: '#kontak',
+    external: false,
     featured: false,
   },
 ];
@@ -481,7 +487,9 @@ const pricingPlans = [
 
               <div class="mt-8">
                 <a
-                  href="#kontak"
+                  href={plan.href}
+                  target={plan.external ? '_blank' : undefined}
+                  rel={plan.external ? 'noopener noreferrer' : undefined}
                   class={buttonVariants({
                     variant: plan.featured ? 'default' : 'secondary',
                     className: 'w-full',
