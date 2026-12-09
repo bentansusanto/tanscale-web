@@ -1,0 +1,601 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Navbar } from '@/components/Navbar';
+import { DashboardShowcase } from '@/components/DashboardShowcase';
+import { FaqSection } from '@/components/FaqSection';
+import Footer from '@/components/Footer.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+
+const latestPosts = (await getCollection('artikel'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+
+const digitalProducts = [
+  {
+    name: 'Monolith Astro Starter',
+    category: 'Template Web',
+    price: 'Rp 349.000',
+    description:
+      'Template landing page dan blog berbasis Astro + shadcn/ui dengan skor PageSpeed 98+. Tinggal ganti isi dan langsung deploy.',
+    highlights: [
+      'Struktur SEO & sitemap otomatis',
+      'Desain monokrom responsif',
+      'Dokumentasi setup lengkap',
+    ],
+  },
+  {
+    name: 'Studio & SaaS UI Kit',
+    category: 'Figma + Kode',
+    price: 'Rp 499.000',
+    description:
+      'Lebih dari 60 komponen antarmuka monokrom untuk dashboard, halaman harga, tabel metrik, dan landing page modern.',
+    highlights: [
+      'File Figma terstruktur dengan token',
+      'Komponen React + Tailwind siap salin',
+      'Lisensi pakai untuk proyek klien',
+    ],
+  },
+  {
+    name: 'Playbook SEO & Funnel Lokal',
+    category: 'Panduan + Notion',
+    price: 'Rp 199.000',
+    description:
+      'Kerangka kerja riset kata kunci, template brief artikel, dan checklist audit landing page yang kami pakai sehari-hari.',
+    highlights: [
+      'Template workspace Notion',
+      'Checklist audit 40 poin',
+      'Contoh struktur artikel konversi',
+    ],
+  },
+];
+
+const pricingPlans = [
+  {
+    name: 'Landing Page',
+    price: 'Rp 3,5 jt',
+    period: 'sekali bayar',
+    description:
+      'Untuk validasi produk baru, peluncuran promo, atau halaman tujuan iklan yang ringan dan langsung ke intinya.',
+    features: [
+      '1 halaman fokus konversi (hingga 7 section)',
+      'Desain khusus menyesuaikan karakter brand',
+      'Integrasi WhatsApp, form, & pixel tracking',
+      'Optimasi kecepatan mobile (95+ PageSpeed)',
+      'Revisi desain & konten hingga 2 putaran',
+    ],
+    cta: 'Pilih Landing Page',
+    featured: false,
+  },
+  {
+    name: 'Website + Fondasi SEO',
+    price: 'Rp 7,5 jt',
+    period: 'sekali bayar',
+    description:
+      'Cocok untuk bisnis yang ingin tampil rapi sekaligus mulai mendatangkan trafik organik lewat artikel.',
+    features: [
+      'Hingga 6 halaman utama + sistem blog/artikel',
+      'Dibangun di Astro agar super cepat & ramah Google',
+      'Setup Google Search Console, GA4 & sitemap',
+      'Bantuan struktur & copywriting halaman utama',
+      '30 hari dukungan teknis setelah tayang',
+    ],
+    cta: 'Mulai Paket Ini',
+    featured: true,
+  },
+  {
+    name: 'Growth Retainer',
+    price: 'Rp 4,5 jt',
+    period: 'per bulan',
+    description:
+      'Pendampingan rutin untuk tim yang butuh konsistensi di konten SEO, kampanye iklan, dan perbaikan landing page.',
+    features: [
+      '4 artikel SEO riset kata kunci per bulan',
+      'Manajemen & optimasi Meta atau Google Ads',
+      'Update berkala & A/B testing halaman penawaran',
+      'Laporan metrik bulanan yang mudah dibaca',
+      'Tanpa kontrak ikatan jangka panjang',
+    ],
+    cta: 'Diskusikan Kebutuhan',
+    featured: false,
+  },
+];
+---
+
+<BaseLayout
+  title="Tanscale — Produk Digital, Jasa Website Cepat & Digital Marketing"
+  description="Platform produk digital siap pakai, jasa pembuatan website berbasis Astro yang cepat dan ramah SEO, serta layanan digital marketing yang terukur."
+>
+  <Navbar activePath="/" client:load />
+
+  <main id="konten-utama">
+    <!-- HERO SECTION -->
+    <section class="hero-spotlight relative overflow-hidden pb-24 pt-16 sm:pt-24">
+      <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="relative mx-auto max-w-3xl text-center">
+          <!-- Flanking monochrome asterisks inspired by reference -->
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 32 32"
+            class="pointer-events-none absolute -left-16 top-16 hidden size-9 text-white/25 lg:block"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          >
+            <path d="M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17"></path>
+          </svg>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 32 32"
+            class="pointer-events-none absolute -right-16 top-12 hidden size-9 text-white/25 lg:block"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          >
+            <path d="M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17"></path>
+          </svg>
+
+          <Badge variant="secondary" className="mx-auto">
+            Produk Digital &middot; Website &middot; Marketing
+          </Badge>
+
+          <h1 class="mt-6 bg-gradient-to-b from-white via-white to-neutral-400 bg-clip-text font-display text-4xl font-semibold leading-[1.1] tracking-tight text-transparent sm:text-6xl">
+            Bangun aset digital yang<br class="hidden sm:inline" /> benar-benar menghasilkan.
+          </h1>
+
+          <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">
+            Dari produk digital siap pakai sampai jasa pembuatan website cepat
+            dan strategi marketing—semua dikerjakan rapi agar bisnis Anda lebih
+            mudah ditemukan dan dipercaya.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="#kontak" class={buttonVariants({ size: 'lg' })}>
+              Mulai Proyek
+            </a>
+            <a
+              href="#produk"
+              class={buttonVariants({ variant: 'secondary', size: 'lg' })}
+            >
+              Lihat Produk Digital
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Dashboard Mockup -->
+        <DashboardShowcase client:visible />
+      </div>
+    </section>
+
+    <!-- BENTO CAPABILITIES SECTION (inspired by bottom half of reference) -->
+    <section id="layanan" class="scroll-mt-20 py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <div class="mx-auto mb-4 flex size-9 items-center justify-center rounded-full border border-white/12 bg-neutral-900">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="size-4 text-white"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+            </svg>
+          </div>
+          <h2 class="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Satu alur kerja dari ide sampai tayang
+          </h2>
+          <p class="mt-3 text-base text-neutral-400">
+            Tidak perlu mengoordinasikan banyak vendor terpisah untuk desain,
+            kode, dan marketing. Semua sudah menyatu sejak hari pertama.
+          </p>
+        </div>
+
+        <!-- Outer Bento Frame -->
+        <div class="surface-elevated mt-14 rounded-3xl border border-white/10 bg-[#0a0a0b] p-4 sm:p-6">
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <!-- Left: Timeline Visual Card -->
+            <div class="surface-card flex flex-col justify-between rounded-2xl border border-white/[0.08] p-6 lg:col-span-5">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-2 text-xs font-medium text-neutral-200">
+                    <span class="size-2 rounded-full bg-white" aria-hidden="true"></span>
+                    Alur Pengerjaan
+                  </span>
+                  <span class="text-[11px] text-neutral-500">Rata-rata 2 minggu</span>
+                </div>
+
+                <!-- Timeline Grid -->
+                <div class="mt-6 rounded-xl border border-white/[0.06] bg-[#080809] p-4">
+                  <div class="grid grid-cols-4 border-b border-white/[0.06] pb-2.5 text-[10px] font-medium tracking-wider text-neutral-500 uppercase">
+                    <span>Hari 1–3</span>
+                    <span>Hari 4–7</span>
+                    <span>Hari 8–11</span>
+                    <span>Hari 12–14</span>
+                  </div>
+
+                  <div class="mt-4 space-y-4">
+                    <div>
+                      <div class="w-[52%] rounded-lg border border-white/15 bg-neutral-900 px-3 py-2">
+                        <p class="text-xs font-medium text-white">Riset &amp; Struktur</p>
+                        <p class="text-[11px] text-neutral-400">Brief, copywriting, wireframe</p>
+                      </div>
+                    </div>
+
+                    <div class="pl-[22%]">
+                      <div class="w-[74%] rounded-lg border border-white/15 bg-neutral-900 px-3 py-2">
+                        <p class="text-xs font-medium text-white">Desain &amp; Development</p>
+                        <p class="text-[11px] text-neutral-400">Astro, UI responsif, kecepatan</p>
+                      </div>
+                    </div>
+
+                    <div class="pl-[46%]">
+                      <div class="w-full rounded-lg border border-white/25 bg-white px-3 py-2">
+                        <p class="text-xs font-semibold text-neutral-950">SEO, Tracking &amp; Rilis</p>
+                        <p class="text-[11px] text-neutral-700">Audit, Search Console, live</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-6 text-xs leading-relaxed text-neutral-400">
+                Setiap tahap punya target jelas dan link preview yang bisa Anda
+                cek langsung dari HP maupun laptop.
+              </p>
+            </div>
+
+            <!-- Right: 2x2 Capability Grid -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+              <div class="surface-card rounded-2xl border border-white/[0.08] p-6 transition-colors hover:border-white/20">
+                <div class="flex size-10 items-center justify-center rounded-xl border border-white/12 bg-neutral-900 text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M3 9h18"></path>
+                  </svg>
+                </div>
+                <h3 class="mt-5 font-display text-lg font-semibold text-white">
+                  Jasa Website &amp; Landing Page
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Halaman ringan yang cepat dibuka di jaringan seluler, enak
+                  dibaca, dan disusun khusus untuk mendorong pengunjung
+                  menghubungi atau membeli.
+                </p>
+              </div>
+
+              <div class="surface-card rounded-2xl border border-white/[0.08] p-6 transition-colors hover:border-white/20">
+                <div class="flex size-10 items-center justify-center rounded-xl border border-white/12 bg-neutral-900 text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                    <path d="m3.3 7 8.7 5 8.7-5"></path>
+                    <path d="M12 22V12"></path>
+                  </svg>
+                </div>
+                <h3 class="mt-5 font-display text-lg font-semibold text-white">
+                  Produk Digital Siap Pakai
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Template website, UI kit, dan playbook operasional yang bisa
+                  langsung dipakai tim internal tanpa mulai desain dari nol.
+                </p>
+              </div>
+
+              <div class="surface-card rounded-2xl border border-white/[0.08] p-6 transition-colors hover:border-white/20">
+                <div class="flex size-10 items-center justify-center rounded-xl border border-white/12 bg-neutral-900 text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                  </svg>
+                </div>
+                <h3 class="mt-5 font-display text-lg font-semibold text-white">
+                  Digital Marketing &amp; SEO
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Riset kata kunci, produksi artikel terstruktur, sampai setup
+                  Meta &amp; Google Ads lengkap dengan pelacakan konversi yang
+                  rapi.
+                </p>
+              </div>
+
+              <div class="surface-card rounded-2xl border border-white/[0.08] p-6 transition-colors hover:border-white/20">
+                <div class="flex size-10 items-center justify-center rounded-xl border border-white/12 bg-neutral-900 text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                  </svg>
+                </div>
+                <h3 class="mt-5 font-display text-lg font-semibold text-white">
+                  Iterasi &amp; Dukungan Teknis
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Website tidak dibiarkan usang setelah rilis. Kami bantu update
+                  penawaran, penambahan halaman baru, dan menjaga performa tetap
+                  kencang.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIGITAL PRODUCTS SECTION -->
+    <section id="produk" class="scroll-mt-20 border-t border-white/[0.06] py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div class="max-w-xl">
+            <p class="text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase">
+              Produk Digital
+            </p>
+            <h2 class="mt-2.5 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              Aset siap pakai untuk meluncur lebih cepat
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-neutral-400">
+            Semua produk disusun dari komponen dan sistem yang benar-benar kami
+            gunakan di proyek klien—ringan, rapi, dan mudah disesuaikan.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {digitalProducts.map((product) => (
+            <article class="surface-card flex flex-col justify-between rounded-2xl border border-white/10 p-6 transition-colors hover:border-white/25">
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <Badge variant="outline">{product.category}</Badge>
+                  <span class="font-display text-base font-semibold text-white">
+                    {product.price}
+                  </span>
+                </div>
+
+                <h3 class="mt-5 font-display text-xl font-semibold text-white">
+                  {product.name}
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-neutral-400">
+                  {product.description}
+                </p>
+
+                <ul class="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5 text-xs text-neutral-300">
+                  {product.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        class="mt-1 size-1.5 shrink-0 rounded-full bg-neutral-300"
+                      ></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-7">
+                <a
+                  href="#kontak"
+                  class={buttonVariants({ variant: 'secondary', className: 'w-full' })}
+                >
+                  Dapatkan Produk
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="harga" class="scroll-mt-20 border-t border-white/[0.06] py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase">
+            Harga &amp; Paket
+          </p>
+          <h2 class="mt-2.5 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Jelas di awal, tanpa biaya kejutan
+          </h2>
+          <p class="mt-3 text-base text-neutral-400">
+            Pilih paket yang paling sesuai dengan kebutuhan bisnis Anda saat
+            ini. Ruang lingkup bisa disesuaikan saat sesi brief.
+          </p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {pricingPlans.map((plan) => (
+            <div
+              class:list={[
+                'flex flex-col justify-between rounded-2xl border p-7 transition-colors',
+                plan.featured
+                  ? 'border-white/30 bg-[#121214] shadow-[0_0_0_1px_rgba(255,255,255,0.08)]'
+                  : 'surface-card border-white/10 hover:border-white/20',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-semibold text-white">
+                    {plan.name}
+                  </h3>
+                  {plan.featured && (
+                    <Badge variant="default" className="text-[11px]">
+                      Paling Diminati
+                    </Badge>
+                  )}
+                </div>
+
+                <div class="mt-5 flex items-baseline gap-2">
+                  <span class="font-display text-4xl font-semibold tracking-tight text-white">
+                    {plan.price}
+                  </span>
+                  <span class="text-xs text-neutral-400">/ {plan.period}</span>
+                </div>
+
+                <p class="mt-3 text-sm leading-relaxed text-neutral-400">
+                  {plan.description}
+                </p>
+
+                <ul class="mt-6 space-y-3 border-t border-white/[0.08] pt-6 text-sm text-neutral-300">
+                  {plan.features.map((feat) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        class="mt-0.5 size-4 shrink-0 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-8">
+                <a
+                  href="#kontak"
+                  class={buttonVariants({
+                    variant: plan.featured ? 'default' : 'secondary',
+                    className: 'w-full',
+                  })}
+                >
+                  {plan.cta}
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTICLES / SEO PREVIEW SECTION -->
+    <section class="border-t border-white/[0.06] py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase">
+              Artikel Terbaru
+            </p>
+            <h2 class="mt-2.5 font-display text-3xl font-semibold tracking-tight text-white">
+              Tulisan seputar web &amp; pertumbuhan bisnis
+            </h2>
+          </div>
+          <a
+            href="/artikel"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-300 transition-colors hover:text-white"
+          >
+            Lihat semua artikel
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {latestPosts.map((post) => (
+            <article class="surface-card group flex flex-col justify-between rounded-2xl border border-white/10 p-6 transition-colors hover:border-white/25">
+              <div>
+                <div class="flex items-center gap-2.5 text-xs text-neutral-400">
+                  <span class="rounded-full border border-white/12 bg-neutral-900 px-2.5 py-0.5 text-neutral-200">
+                    {post.data.category}
+                  </span>
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                </div>
+
+                <h3 class="mt-4 font-display text-lg font-semibold leading-snug text-white transition-colors group-hover:text-neutral-300">
+                  <a href={`/artikel/${post.id}`} class="focus:outline-none">
+                    {post.data.title}
+                  </a>
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-neutral-400">
+                  {post.data.description}
+                </p>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between text-xs text-neutral-400">
+                <span>{post.data.readTime}</span>
+                <a
+                  href={`/artikel/${post.id}`}
+                  aria-label={`Baca artikel ${post.data.title}`}
+                  class="font-medium text-white transition-transform group-hover:translate-x-0.5"
+                >
+                  Baca &rarr;
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="scroll-mt-20 border-t border-white/[0.06] py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <p class="text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase">
+            Pertanyaan Umum
+          </p>
+          <h2 class="mt-2.5 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Hal yang sering ditanyakan sebelum mulai
+          </h2>
+        </div>
+
+        <div class="mt-10">
+          <FaqSection client:visible />
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA / CONTACT SECTION -->
+    <section id="kontak" class="scroll-mt-20 pb-24 pt-6">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="surface-elevated relative overflow-hidden rounded-3xl border border-white/15 bg-[#0c0c0e] px-6 py-14 text-center sm:px-12 sm:py-16">
+          <div class="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+          <div class="relative mx-auto max-w-xl">
+            <h2 class="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              Punya rencana website atau kampanye dalam waktu dekat?
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-neutral-400">
+              Kirim gambaran singkat bisnis Anda. Kami balas dengan estimasi
+              waktu, rekomendasi struktur halaman, dan kisaran biaya—gratis
+              tanpa kewajiban lanjut.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="mailto:halo@tanscale.id?subject=Diskusi%20Proyek%20Tanscale"
+                class={buttonVariants({ size: 'lg' })}
+              >
+                Kirim Brief via Email
+              </a>
+              <a
+                href="/artikel"
+                class={buttonVariants({ variant: 'secondary', size: 'lg' })}
+              >
+                Baca Artikel SEO
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
