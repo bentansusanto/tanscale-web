@@ -31,12 +31,6 @@ const faqs = [
     answer:
       "Justru itu fokus utama kami. Website sendiri membantu Anda punya etalase profesional, menyimpan database pelanggan, menghindari ketergantungan penuh pada algoritma marketplace, dan mempermudah repeat order lewat follow up.",
   },
-  {
-    id: "artikel-seo",
-    question: "Apakah website-nya nanti mudah ditambah artikel untuk SEO?",
-    answer:
-      "Bisa. Website dibangun di atas Astro dengan struktur heading, meta tag, dan sitemap otomatis. Anda tinggal menambah file artikel baru sehingga peluang ditemukan lewat pencarian Google jauh lebih besar.",
-  },
 ];
 
 export function FaqSection() {

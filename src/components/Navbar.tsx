@@ -13,7 +13,6 @@ const navItems: NavItem[] = [
   { label: "Solusi", href: "/#solusi" },
   { label: "Harga", href: "/#harga" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Artikel", href: "/artikel" },
 ];
 
 interface NavbarProps {
@@ -55,10 +54,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
           className="hidden items-center gap-1 rounded-full border border-white/10 bg-neutral-950/90 p-1 md:flex"
         >
           {navItems.map((item, idx) => {
-            const isArticleActive =
-              activePath.startsWith("/artikel") && item.href === "/artikel";
-            const isHomeDefault = activePath === "/" && idx === 0;
-            const isActive = isArticleActive || isHomeDefault;
+            const isActive = activePath === "/" && idx === 0;
 
             return (
               <a
