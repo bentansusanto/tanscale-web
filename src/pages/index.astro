@@ -6,8 +6,7 @@ import Footer from '@/components/Footer.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
-// Ganti dengan URL live demo web template interaktif Anda nanti (misal: https://demo.tanscale.id)
-const DEMO_URL = '#demo-template';
+const DEMO_URL = 'https://nexus-shop-alpha.vercel.app/';
 const VIDEO_MP4_URL =
   'https://res.cloudinary.com/de5vi67vo/video/upload/q_auto,f_auto/v1796810300/video-demo-nexus-shop-01_1_smzivf.mp4';
 const VIDEO_MOV_URL =
@@ -147,7 +146,12 @@ const pricingPlans = [
           </p>
 
           <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a href={DEMO_URL} class={buttonVariants({ size: 'lg' })}>
+            <a
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={buttonVariants({ size: 'lg' })}
+            >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -188,6 +192,8 @@ const pricingPlans = [
             </div>
             <a
               href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               class="hidden text-[11px] font-medium text-neutral-300 transition-colors hover:text-white sm:inline-flex sm:items-center sm:gap-1"
             >
               Demo Live
