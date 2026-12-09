@@ -17,7 +17,7 @@ const faqs = [
     id: "business-ads",
     question: "Di Paket Business Rp 4,5 juta, maksud bonus test ads Rp 500 ribu selama 10 hari itu bagaimana?",
     answer:
-      "Selain web app fullstack dengan fitur custom berbasis template yang sudah jadi, kami berikan bonus setup marketing ads sekaligus saldo Rp 500 ribu untuk test ads selama 10 hari. Tujuannya agar website Anda tidak cuma selesai dibuat, tapi langsung teruji traffic dan konversinya.",
+      "Selain web app fullstack siap pakai beserta setup server dan penyesuaian toko Anda, kami berikan bonus setup marketing ads sekaligus saldo Rp 500 ribu untuk test ads selama 10 hari. Tujuannya agar Anda bisa mulai menguji respons pasar begitu website tayang.",
   },
   {
     id: "scale-ai",
