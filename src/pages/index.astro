@@ -1,123 +1,103 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Navbar } from '@/components/Navbar';
-import { DashboardShowcase } from '@/components/DashboardShowcase';
 import { FaqSection } from '@/components/FaqSection';
 import Footer from '@/components/Footer.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
-const latestPosts = (await getCollection('artikel'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+// Ganti dengan URL live demo web template interaktif Anda nanti (misal: https://demo.tanscale.id)
+const DEMO_URL = '#demo-template';
+// Taruh file video di public/videos/template-demo.mp4 lalu isi '/videos/template-demo.mp4'
+const VIDEO_SRC = '';
 
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('id-ID', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(date);
-
-const digitalProducts = [
+const problems = [
   {
-    name: 'Monolith Astro Starter',
-    category: 'Template Web',
-    price: 'Rp 349.000',
+    number: '01',
+    title: 'Biaya admin makin naik, margin terus tergerus',
     description:
-      'Template landing page dan blog berbasis Astro + shadcn/ui dengan skor PageSpeed 98+. Tinggal ganti isi dan langsung deploy.',
-    highlights: [
-      'Struktur SEO & sitemap otomatis',
-      'Desain monokrom responsif',
-      'Dokumentasi setup lengkap',
-    ],
+      'Setiap kali potongan platform naik atau wajib ikut program promo, keuntungan per pesanan langsung menyusut tanpa bisa Anda kendalikan.',
   },
   {
-    name: 'Studio & SaaS UI Kit',
-    category: 'Figma + Kode',
-    price: 'Rp 499.000',
+    number: '02',
+    title: 'Pembeli milik marketplace, bukan milik toko Anda',
     description:
-      'Lebih dari 60 komponen antarmuka monokrom untuk dashboard, halaman harga, tabel metrik, dan landing page modern.',
-    highlights: [
-      'File Figma terstruktur dengan token',
-      'Komponen React + Tailwind siap salin',
-      'Lisensi pakai untuk proyek klien',
-    ],
+      'Sulit menghubungi ulang pelanggan lama untuk repeat order karena data kontak dan jalur komunikasi dibatasi oleh platform.',
   },
   {
-    name: 'Playbook SEO & Funnel Lokal',
-    category: 'Panduan + Notion',
-    price: 'Rp 199.000',
+    number: '03',
+    title: 'Bikin website dari nol butuh waktu lama dan mahal',
     description:
-      'Kerangka kerja riset kata kunci, template brief artikel, dan checklist audit landing page yang kami pakai sehari-hari.',
-    highlights: [
-      'Template workspace Notion',
-      'Checklist audit 40 poin',
-      'Contoh struktur artikel konversi',
-    ],
+      'Niat punya website sendiri sering berhenti di tengah jalan karena proses teknis yang rumit, revisi berlarut, atau vendor yang tidak paham alur jualan.',
+  },
+  {
+    number: '04',
+    title: 'Website sudah jadi, tapi sepi pengunjung',
+    description:
+      'Punya web saja belum cukup. Tanpa test iklan yang terukur dan follow up yang konsisten, halaman toko hanya berakhir jadi pajangan.',
   },
 ];
 
 const pricingPlans = [
   {
-    name: 'Landing Page',
-    price: 'Rp 3,5 jt',
+    name: 'Paket Starter',
+    price: 'Rp 189 rb',
     period: 'sekali bayar',
     description:
-      'Untuk validasi produk baru, peluncuran promo, atau halaman tujuan iklan yang ringan dan langsung ke intinya.',
+      'Untuk seller marketplace yang ingin cepat punya website sendiri dengan modal ringan menggunakan template dan Skills.',
     features: [
-      '1 halaman fokus konversi (hingga 7 section)',
-      'Desain khusus menyesuaikan karakter brand',
-      'Integrasi WhatsApp, form, & pixel tracking',
-      'Optimasi kecepatan mobile (95+ PageSpeed)',
-      'Revisi desain & konten hingga 2 putaran',
+      'Web template siap pakai (cepat & ramah SEO)',
+      'Skills khusus untuk bantu generate konten & halaman',
+      'Tampilan responsif rapi di HP maupun desktop',
+      'Panduan lengkap setup sampai online',
+      'Sekali bayar, akses file selamanya',
     ],
-    cta: 'Pilih Landing Page',
+    cta: 'Ambil Paket Starter',
     featured: false,
   },
   {
-    name: 'Website + Fondasi SEO',
-    price: 'Rp 7,5 jt',
-    period: 'sekali bayar',
+    name: 'Paket Business',
+    price: 'Rp 4,5 jt',
+    period: 'per proyek',
     description:
-      'Cocok untuk bisnis yang ingin tampil rapi sekaligus mulai mendatangkan trafik organik lewat artikel.',
+      'Terima beres web app fullstack dengan fitur custom berbasis template, plus bonus test ads untuk mulai datangkan traffic.',
     features: [
-      'Hingga 6 halaman utama + sistem blog/artikel',
-      'Dibangun di Astro agar super cepat & ramah Google',
-      'Setup Google Search Console, GA4 & sitemap',
-      'Bantuan struktur & copywriting halaman utama',
-      '30 hari dukungan teknis setelah tayang',
+      'Web app fullstack berbasis template teruji',
+      'Custom feature sesuai alur jualan toko Anda',
+      'Bonus Marketing Ads (termasuk Rp 500 rb untuk test ads 10 hari)',
+      'Setup pixel, tracking konversi, & optimasi halaman',
+      'Dukungan peluncuran sampai siap terima order',
     ],
-    cta: 'Mulai Paket Ini',
+    cta: 'Pilih Paket Business',
     featured: true,
   },
   {
-    name: 'Growth Retainer',
-    price: 'Rp 4,5 jt',
-    period: 'per bulan',
+    name: 'Paket Scale',
+    price: 'Rp 10 jt+',
+    period: 'mulai dari',
     description:
-      'Pendampingan rutin untuk tim yang butuh konsistensi di konten SEO, kampanye iklan, dan perbaikan landing page.',
+      'Untuk brand dan seller yang ingin sistem penjualan lebih otomatis lewat integrasi AI, fitur custom penuh, dan marketing ads.',
     features: [
-      '4 artikel SEO riset kata kunci per bulan',
-      'Manajemen & optimasi Meta atau Google Ads',
-      'Update berkala & A/B testing halaman penawaran',
-      'Laporan metrik bulanan yang mudah dibaca',
-      'Tanpa kontrak ikatan jangka panjang',
+      'AI Chatbot untuk layani pertanyaan pembeli 24/7',
+      'AI Analytics untuk baca pola penjualan & konversi',
+      'AI Follow Up otomatis untuk dorong repeat order',
+      'Custom feature fullstack sesuai kebutuhan bisnis',
+      'Strategi & eksekusi Marketing Ads fokus konversi',
     ],
-    cta: 'Diskusikan Kebutuhan',
+    cta: 'Diskusi Paket Scale',
     featured: false,
   },
 ];
 ---
 
 <BaseLayout
-  title="Tanscale — Produk Digital, Jasa Website Cepat & Digital Marketing"
-  description="Platform produk digital siap pakai, jasa pembuatan website berbasis Astro yang cepat dan ramah SEO, serta layanan digital marketing yang terukur."
+  title="Tanscale — Web Template + Skills, Custom Web App & AI untuk Seller Marketplace"
+  description="Bantu seller marketplace punya website sendiri tanpa mulai dari nol. Tersedia Web Template + Skills mulai Rp 189 ribu, paket Fullstack + Bonus Test Ads, hingga sistem AI & Custom."
 >
   <Navbar activePath="/" client:load />
 
   <main id="konten-utama">
-    <!-- HERO SECTION -->
+    <!-- 1. HERO SECTION -->
     <section class="hero-spotlight relative overflow-hidden pb-24 pt-16 sm:pt-24">
       <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
@@ -148,39 +128,160 @@ const pricingPlans = [
           </svg>
 
           <Badge variant="secondary" className="mx-auto">
-            Produk Digital &middot; Website &middot; Marketing
+            Khusus Seller Marketplace &middot; Web Template + Skills &middot; Custom App
           </Badge>
 
           <h1 class="mt-6 bg-gradient-to-b from-white via-white to-neutral-400 bg-clip-text font-display text-4xl font-semibold leading-[1.1] tracking-tight text-transparent sm:text-6xl">
-            Bangun aset digital yang<br class="hidden sm:inline" /> benar-benar menghasilkan.
+            Bawa pembeli marketplace<br class="hidden sm:inline" /> ke website milik Anda sendiri.
           </h1>
 
           <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">
-            Dari produk digital siap pakai sampai jasa pembuatan website cepat
-            dan strategi marketing—semua dikerjakan rapi agar bisnis Anda lebih
-            mudah ditemukan dan dipercaya.
+            Mulai dari web template plus Skills siap pakai untuk generate
+            halaman lebih cepat, sampai custom web app fullstack dengan bonus
+            test ads dan otomatisasi AI.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a href="#kontak" class={buttonVariants({ size: 'lg' })}>
-              Mulai Proyek
+            <a href={DEMO_URL} class={buttonVariants({ size: 'lg' })}>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                class="size-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+              Lihat Demo Interaktif
             </a>
             <a
-              href="#produk"
+              href="#harga"
               class={buttonVariants({ variant: 'secondary', size: 'lg' })}
             >
-              Lihat Produk Digital
+              Lihat Paket &amp; Harga
             </a>
           </div>
         </div>
 
-        <!-- Interactive Dashboard Mockup -->
-        <DashboardShowcase client:visible />
+        <!-- Video Web Template Showcase -->
+        <div
+          id="demo-template"
+          class="surface-elevated mx-auto mt-14 max-w-5xl scroll-mt-24 rounded-3xl border border-white/12 bg-[#0a0a0b] p-2.5 sm:p-4"
+        >
+          <!-- Minimal Browser Window Header -->
+          <div class="flex items-center justify-between gap-3 px-2.5 pb-3 pt-1">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="size-2.5 rounded-full bg-neutral-700"></span>
+              <span class="size-2.5 rounded-full bg-neutral-700"></span>
+              <span class="size-2.5 rounded-full bg-neutral-700"></span>
+            </div>
+            <div class="rounded-full border border-white/10 bg-neutral-900/90 px-4 py-1 text-[11px] font-medium text-neutral-400">
+              Preview Web Template &middot; Tanscale
+            </div>
+            <a
+              href={DEMO_URL}
+              class="hidden text-[11px] font-medium text-neutral-300 transition-colors hover:text-white sm:inline-flex sm:items-center sm:gap-1"
+            >
+              Demo Live
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- 16:9 Video Frame -->
+          <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0e10]">
+            {VIDEO_SRC ? (
+              <video
+                class="h-full w-full object-cover"
+                src={VIDEO_SRC}
+                controls
+                playsinline
+                preload="metadata"
+              >
+                Browser Anda tidak mendukung pemutar video HTML5.
+              </video>
+            ) : (
+              <div class="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
+                <div
+                  class="hero-grid pointer-events-none absolute inset-0 opacity-70"
+                  aria-hidden="true"
+                ></div>
+                <div class="relative z-10 flex flex-col items-center">
+                  <div
+                    aria-hidden="true"
+                    class="flex size-16 items-center justify-center rounded-full border border-white/20 bg-white text-neutral-950 shadow-[0_12px_40px_rgba(255,255,255,0.12)] sm:size-20"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="ml-1 size-6 sm:size-7"
+                      fill="currentColor"
+                    >
+                      <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                  </div>
+                  <p class="mt-5 font-display text-base font-semibold text-white sm:text-lg">
+                    Video Demo Web Template
+                  </p>
+                  <p class="mt-1.5 max-w-md text-xs leading-relaxed text-neutral-400 sm:text-sm">
+                    Slot video 16:9 siap pakai. Taruh file video di{' '}
+                    <code class="rounded border border-white/12 bg-neutral-900 px-1.5 py-0.5 text-neutral-200">
+                      public/videos/template-demo.mp4
+                    </code>{' '}
+                    lalu isi konstanta <code class="rounded border border-white/12 bg-neutral-900 px-1.5 py-0.5 text-neutral-200">VIDEO_SRC</code>.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- BENTO CAPABILITIES SECTION (inspired by bottom half of reference) -->
-    <section id="layanan" class="scroll-mt-20 py-24">
+    <!-- 2. PROBLEM SECTION -->
+    <section id="masalah" class="scroll-mt-20 border-t border-white/[0.06] py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase">
+            Realita Seller Marketplace
+          </p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Penjualan ramai, tapi kendali bukan di tangan Anda.
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-neutral-400">
+            Jualan di marketplace memang cepat mendatangkan pembeli di awal.
+            Masalahnya baru terasa ketika toko mulai tumbuh dan Anda ingin
+            margin serta data pelanggan tetap aman.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {problems.map((item) => (
+            <div class="surface-card rounded-2xl border border-white/10 p-6 transition-colors hover:border-white/20 sm:p-7">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xs font-semibold tracking-[0.14em] text-neutral-500">
+                  {item.number}
+                </span>
+                <span
+                  aria-hidden="true"
+                  class="size-1.5 rounded-full bg-neutral-600"
+                ></span>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold leading-snug text-white">
+                {item.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-neutral-400">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULT FROM SOLUTION (FEATURES) -->
+    <section id="solusi" class="scroll-mt-20 border-t border-white/[0.06] py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <div class="mx-auto mb-4 flex size-9 items-center justify-center rounded-full border border-white/12 bg-neutral-900">
@@ -197,71 +298,21 @@ const pricingPlans = [
               <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
             </svg>
           </div>
-          <h2 class="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Satu alur kerja dari ide sampai tayang
+          <p class="text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase">
+            Hasil &amp; Fitur Solusi
+          </p>
+          <h2 class="mt-2.5 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Website sendiri yang cepat tayang, teruji iklan, dan siap scale
           </h2>
           <p class="mt-3 text-base text-neutral-400">
-            Tidak perlu mengoordinasikan banyak vendor terpisah untuk desain,
-            kode, dan marketing. Semua sudah menyatu sejak hari pertama.
+            Semua komponen disusun agar Anda tidak buang waktu di hal teknis dan
+            bisa langsung fokus mengonversi pembeli.
           </p>
         </div>
 
-        <!-- Outer Bento Frame -->
+        <!-- Outer Bento Frame (2x2 Result/Feature Grid) -->
         <div class="surface-elevated mt-14 rounded-3xl border border-white/10 bg-[#0a0a0b] p-4 sm:p-6">
-          <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <!-- Left: Timeline Visual Card -->
-            <div class="surface-card flex flex-col justify-between rounded-2xl border border-white/[0.08] p-6 lg:col-span-5">
-              <div>
-                <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-2 text-xs font-medium text-neutral-200">
-                    <span class="size-2 rounded-full bg-white" aria-hidden="true"></span>
-                    Alur Pengerjaan
-                  </span>
-                  <span class="text-[11px] text-neutral-500">Rata-rata 2 minggu</span>
-                </div>
-
-                <!-- Timeline Grid -->
-                <div class="mt-6 rounded-xl border border-white/[0.06] bg-[#080809] p-4">
-                  <div class="grid grid-cols-4 border-b border-white/[0.06] pb-2.5 text-[10px] font-medium tracking-wider text-neutral-500 uppercase">
-                    <span>Hari 1–3</span>
-                    <span>Hari 4–7</span>
-                    <span>Hari 8–11</span>
-                    <span>Hari 12–14</span>
-                  </div>
-
-                  <div class="mt-4 space-y-4">
-                    <div>
-                      <div class="w-[52%] rounded-lg border border-white/15 bg-neutral-900 px-3 py-2">
-                        <p class="text-xs font-medium text-white">Riset &amp; Struktur</p>
-                        <p class="text-[11px] text-neutral-400">Brief, copywriting, wireframe</p>
-                      </div>
-                    </div>
-
-                    <div class="pl-[22%]">
-                      <div class="w-[74%] rounded-lg border border-white/15 bg-neutral-900 px-3 py-2">
-                        <p class="text-xs font-medium text-white">Desain &amp; Development</p>
-                        <p class="text-[11px] text-neutral-400">Astro, UI responsif, kecepatan</p>
-                      </div>
-                    </div>
-
-                    <div class="pl-[46%]">
-                      <div class="w-full rounded-lg border border-white/25 bg-white px-3 py-2">
-                        <p class="text-xs font-semibold text-neutral-950">SEO, Tracking &amp; Rilis</p>
-                        <p class="text-[11px] text-neutral-700">Audit, Search Console, live</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <p class="mt-6 text-xs leading-relaxed text-neutral-400">
-                Setiap tahap punya target jelas dan link preview yang bisa Anda
-                cek langsung dari HP maupun laptop.
-              </p>
-            </div>
-
-            <!-- Right: 2x2 Capability Grid -->
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div class="surface-card rounded-2xl border border-white/[0.08] p-6 transition-colors hover:border-white/20">
                 <div class="flex size-10 items-center justify-center rounded-xl border border-white/12 bg-neutral-900 text-white">
                   <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -270,12 +321,12 @@ const pricingPlans = [
                   </svg>
                 </div>
                 <h3 class="mt-5 font-display text-lg font-semibold text-white">
-                  Jasa Website &amp; Landing Page
+                  Tayang lebih cepat dengan Template + Skills
                 </h3>
                 <p class="mt-2 text-sm leading-relaxed text-neutral-400">
-                  Halaman ringan yang cepat dibuka di jaringan seluler, enak
-                  dibaca, dan disusun khusus untuk mendorong pengunjung
-                  menghubungi atau membeli.
+                  Tidak perlu pusing menyusun halaman dari kertas kosong.
+                  Template siap pakai plus Skills membantu Anda generate
+                  copywriting dan halaman produk dalam hitungan menit.
                 </p>
               </div>
 
@@ -288,11 +339,12 @@ const pricingPlans = [
                   </svg>
                 </div>
                 <h3 class="mt-5 font-display text-lg font-semibold text-white">
-                  Produk Digital Siap Pakai
+                  Margin utuh lewat Custom Fullstack
                 </h3>
                 <p class="mt-2 text-sm leading-relaxed text-neutral-400">
-                  Template website, UI kit, dan playbook operasional yang bisa
-                  langsung dipakai tim internal tanpa mulai desain dari nol.
+                  Terima order langsung di website sendiri tanpa potongan biaya
+                  admin marketplace, lengkap dengan fitur custom yang mengikuti
+                  alur kerja toko Anda.
                 </p>
               </div>
 
@@ -304,12 +356,12 @@ const pricingPlans = [
                   </svg>
                 </div>
                 <h3 class="mt-5 font-display text-lg font-semibold text-white">
-                  Digital Marketing &amp; SEO
+                  Traffic &amp; konversi teruji lewat Bonus Ads
                 </h3>
                 <p class="mt-2 text-sm leading-relaxed text-neutral-400">
-                  Riset kata kunci, produksi artikel terstruktur, sampai setup
-                  Meta &amp; Google Ads lengkap dengan pelacakan konversi yang
-                  rapi.
+                  Website tidak dibiarkan sepi. Di Paket Business Anda mendapat
+                  bonus marketing ads termasuk saldo Rp 500 ribu untuk test ads
+                  selama 10 hari.
                 </p>
               </div>
 
@@ -321,84 +373,20 @@ const pricingPlans = [
                   </svg>
                 </div>
                 <h3 class="mt-5 font-display text-lg font-semibold text-white">
-                  Iterasi &amp; Dukungan Teknis
+                  Repeat order otomatis dibantu AI
                 </h3>
                 <p class="mt-2 text-sm leading-relaxed text-neutral-400">
-                  Website tidak dibiarkan usang setelah rilis. Kami bantu update
-                  penawaran, penambahan halaman baru, dan menjaga performa tetap
-                  kencang.
+                  Dengan Paket Scale, AI Chatbot menjawab pertanyaan pembeli
+                  24/7, AI Analytics membaca pola konversi, dan AI Follow Up
+                  menjaga pelanggan lama tetap kembali beli.
                 </p>
               </div>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- DIGITAL PRODUCTS SECTION -->
-    <section id="produk" class="scroll-mt-20 border-t border-white/[0.06] py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div class="max-w-xl">
-            <p class="text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase">
-              Produk Digital
-            </p>
-            <h2 class="mt-2.5 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Aset siap pakai untuk meluncur lebih cepat
-            </h2>
-          </div>
-          <p class="max-w-md text-sm leading-relaxed text-neutral-400">
-            Semua produk disusun dari komponen dan sistem yang benar-benar kami
-            gunakan di proyek klien—ringan, rapi, dan mudah disesuaikan.
-          </p>
-        </div>
-
-        <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {digitalProducts.map((product) => (
-            <article class="surface-card flex flex-col justify-between rounded-2xl border border-white/10 p-6 transition-colors hover:border-white/25">
-              <div>
-                <div class="flex items-center justify-between gap-3">
-                  <Badge variant="outline">{product.category}</Badge>
-                  <span class="font-display text-base font-semibold text-white">
-                    {product.price}
-                  </span>
-                </div>
-
-                <h3 class="mt-5 font-display text-xl font-semibold text-white">
-                  {product.name}
-                </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-neutral-400">
-                  {product.description}
-                </p>
-
-                <ul class="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5 text-xs text-neutral-300">
-                  {product.highlights.map((item) => (
-                    <li class="flex items-start gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        class="mt-1 size-1.5 shrink-0 rounded-full bg-neutral-300"
-                      ></span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div class="mt-7">
-                <a
-                  href="#kontak"
-                  class={buttonVariants({ variant: 'secondary', className: 'w-full' })}
-                >
-                  Dapatkan Produk
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING SECTION -->
+    <!-- 4. PRICING SECTION -->
     <section id="harga" class="scroll-mt-20 border-t border-white/[0.06] py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
@@ -406,11 +394,11 @@ const pricingPlans = [
             Harga &amp; Paket
           </p>
           <h2 class="mt-2.5 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Jelas di awal, tanpa biaya kejutan
+            Pilih paket sesuai tahap toko Anda
           </h2>
           <p class="mt-3 text-base text-neutral-400">
-            Pilih paket yang paling sesuai dengan kebutuhan bisnis Anda saat
-            ini. Ruang lingkup bisa disesuaikan saat sesi brief.
+            Mulai ringan dengan template dan Skills, atau langsung terima beres
+            fullstack lengkap dengan test ads dan AI.
           </p>
         </div>
 
@@ -485,67 +473,7 @@ const pricingPlans = [
       </div>
     </section>
 
-    <!-- ARTICLES / SEO PREVIEW SECTION -->
-    <section class="border-t border-white/[0.06] py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p class="text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase">
-              Artikel Terbaru
-            </p>
-            <h2 class="mt-2.5 font-display text-3xl font-semibold tracking-tight text-white">
-              Tulisan seputar web &amp; pertumbuhan bisnis
-            </h2>
-          </div>
-          <a
-            href="/artikel"
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-300 transition-colors hover:text-white"
-          >
-            Lihat semua artikel
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {latestPosts.map((post) => (
-            <article class="surface-card group flex flex-col justify-between rounded-2xl border border-white/10 p-6 transition-colors hover:border-white/25">
-              <div>
-                <div class="flex items-center gap-2.5 text-xs text-neutral-400">
-                  <span class="rounded-full border border-white/12 bg-neutral-900 px-2.5 py-0.5 text-neutral-200">
-                    {post.data.category}
-                  </span>
-                  <time datetime={post.data.pubDate.toISOString()}>
-                    {formatDate(post.data.pubDate)}
-                  </time>
-                </div>
-
-                <h3 class="mt-4 font-display text-lg font-semibold leading-snug text-white transition-colors group-hover:text-neutral-300">
-                  <a href={`/artikel/${post.id}`} class="focus:outline-none">
-                    {post.data.title}
-                  </a>
-                </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-neutral-400">
-                  {post.data.description}
-                </p>
-              </div>
-
-              <div class="mt-6 flex items-center justify-between text-xs text-neutral-400">
-                <span>{post.data.readTime}</span>
-                <a
-                  href={`/artikel/${post.id}`}
-                  aria-label={`Baca artikel ${post.data.title}`}
-                  class="font-medium text-white transition-transform group-hover:translate-x-0.5"
-                >
-                  Baca &rarr;
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ SECTION -->
+    <!-- 5. FAQ SECTION -->
     <section id="faq" class="scroll-mt-20 border-t border-white/[0.06] py-24">
       <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div class="text-center">
@@ -563,32 +491,32 @@ const pricingPlans = [
       </div>
     </section>
 
-    <!-- FINAL CTA / CONTACT SECTION -->
+    <!-- 6. CALL TO ACTION SECTION -->
     <section id="kontak" class="scroll-mt-20 pb-24 pt-6">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div class="surface-elevated relative overflow-hidden rounded-3xl border border-white/15 bg-[#0c0c0e] px-6 py-14 text-center sm:px-12 sm:py-16">
           <div class="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
           <div class="relative mx-auto max-w-xl">
             <h2 class="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Punya rencana website atau kampanye dalam waktu dekat?
+              Siap punya website sendiri tanpa ribet mulai dari nol?
             </h2>
             <p class="mt-4 text-base leading-relaxed text-neutral-400">
-              Kirim gambaran singkat bisnis Anda. Kami balas dengan estimasi
-              waktu, rekomendasi struktur halaman, dan kisaran biaya—gratis
-              tanpa kewajiban lanjut.
+              Ceritakan produk yang Anda jual di marketplace sekarang. Kami
+              bantu rekomendasikan paket yang paling pas—mulai dari Starter Rp
+              189 ribu sampai sistem AI custom.
             </p>
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
-                href="mailto:halo@tanscale.id?subject=Diskusi%20Proyek%20Tanscale"
+                href="mailto:halo@tanscale.id?subject=Diskusi%20Paket%20Tanscale"
                 class={buttonVariants({ size: 'lg' })}
               >
-                Kirim Brief via Email
+                Mulai Diskusi Sekarang
               </a>
               <a
-                href="/artikel"
+                href="#harga"
                 class={buttonVariants({ variant: 'secondary', size: 'lg' })}
               >
-                Baca Artikel SEO
+                Bandingkan 3 Paket
               </a>
             </div>
           </div>

@@ -9,11 +9,11 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: "Layanan", href: "/#layanan" },
-  { label: "Produk", href: "/#produk" },
+  { label: "Masalah", href: "/#masalah" },
+  { label: "Solusi", href: "/#solusi" },
   { label: "Harga", href: "/#harga" },
-  { label: "Artikel", href: "/artikel" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Artikel", href: "/artikel" },
 ];
 
 interface NavbarProps {

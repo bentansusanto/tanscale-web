@@ -8,34 +8,34 @@ import {
 
 const faqs = [
   {
-    id: "durasi",
-    question: "Berapa lama pengerjaan satu website atau landing page?",
+    id: "starter-skills",
+    question: "Apa saja isi Paket Starter Rp 189 ribu dan apa fungsi Skills-nya?",
     answer:
-      "Untuk landing page fokus konversi biasanya selesai dalam 5–7 hari kerja. Untuk website bisnis lengkap dengan halaman artikel dan integrasi tracking, rata-rata 10–14 hari kerja sejak materi awal disepakati.",
+      "Anda mendapatkan web template siap pakai (cepat dan SEO-friendly) plus paket Skills untuk membantu generate copywriting produk, struktur halaman penawaran, dan penyesuaian konten jauh lebih cepat. Cukup sekali bayar dan langsung bisa dipakai.",
+  },
+  {
+    id: "business-ads",
+    question: "Di Paket Business Rp 4,5 juta, maksud bonus test ads Rp 500 ribu selama 10 hari itu bagaimana?",
+    answer:
+      "Selain web app fullstack dengan fitur custom berbasis template yang sudah jadi, kami berikan bonus setup marketing ads sekaligus saldo Rp 500 ribu untuk test ads selama 10 hari. Tujuannya agar website Anda tidak cuma selesai dibuat, tapi langsung teruji traffic dan konversinya.",
+  },
+  {
+    id: "scale-ai",
+    question: "Fitur AI apa saja yang termasuk di Paket Scale mulai Rp 10 juta?",
+    answer:
+      "Paket Scale mencakup integrasi AI Chatbot untuk menjawab pertanyaan pembeli 24 jam, AI Analytics untuk membaca pola traffic dan konversi, serta AI Follow Up otomatis ke calon pembeli atau pelanggan lama agar repeat order meningkat—digabung dengan fitur custom fullstack dan marketing ads.",
+  },
+  {
+    id: "seller-marketplace",
+    question: "Saya sekarang baru jualan di marketplace, apakah cocok pakai Tanscale?",
+    answer:
+      "Justru itu fokus utama kami. Website sendiri membantu Anda punya etalase profesional, menyimpan database pelanggan, menghindari ketergantungan penuh pada algoritma marketplace, dan mempermudah repeat order lewat follow up.",
   },
   {
     id: "artikel-seo",
-    question: "Apakah nanti saya bisa rutin menambah artikel sendiri untuk SEO?",
+    question: "Apakah website-nya nanti mudah ditambah artikel untuk SEO?",
     answer:
-      "Bisa. Karena kami menggunakan Astro dengan sistem Content Collections, setiap artikel otomatis punya struktur heading rapi, meta tag, sitemap XML, dan kecepatan muat tinggi. Anda cukup menulis dalam format Markdown atau lewat CMS ringan jika dibutuhkan.",
-  },
-  {
-    id: "produk-digital",
-    question: "Produk digital di Tanscale sistemnya sekali beli atau langganan?",
-    answer:
-      "Sekali bayar untuk akses selamanya, termasuk pembaruan minor pada versi tersebut. Setelah transaksi selesai, file dan dokumentasi pemakaian langsung bisa diunduh.",
-  },
-  {
-    id: "belum-ada-materi",
-    question: "Saya belum punya copywriting atau struktur halaman, apakah bisa dibantu?",
-    answer:
-      "Tentu. Di tahap awal kami selalu mulai dari sesi brief singkat untuk memetakan produk, target pembeli, dan keunggulan bisnis Anda. Dari situ kami bantu susun struktur halaman sekaligus draf copywriting-nya.",
-  },
-  {
-    id: "pembayaran",
-    question: "Bagaimana sistem pembayaran untuk jasa pembuatan web dan marketing?",
-    answer:
-      "Untuk proyek pembuatan website: DP 50% di awal pengerjaan, dan pelunasan 50% setelah versi staging Anda setujui sebelum tayang di domain utama. Untuk paket Growth Retainer dibayarkan di awal setiap bulan tanpa kontrak mengikat jangka panjang.",
+      "Bisa. Website dibangun di atas Astro dengan struktur heading, meta tag, dan sitemap otomatis. Anda tinggal menambah file artikel baru sehingga peluang ditemukan lewat pencarian Google jauh lebih besar.",
   },
 ];
 
@@ -44,7 +44,7 @@ export function FaqSection() {
     <Accordion
       type="single"
       collapsible
-      defaultValue="durasi"
+      defaultValue="starter-skills"
       className="w-full rounded-2xl border border-white/10 bg-[#0b0b0c] px-6"
     >
       {faqs.map((item) => (
