@@ -8,8 +8,12 @@ import { Badge } from '@/components/ui/badge';
 
 // Ganti dengan URL live demo web template interaktif Anda nanti (misal: https://demo.tanscale.id)
 const DEMO_URL = '#demo-template';
-// Taruh file video di public/videos/template-demo.mp4 lalu isi '/videos/template-demo.mp4'
-const VIDEO_SRC = '';
+const VIDEO_MP4_URL =
+  'https://res.cloudinary.com/de5vi67vo/video/upload/q_auto,f_auto/v1796810300/video-demo-nexus-shop-01_1_smzivf.mp4';
+const VIDEO_MOV_URL =
+  'https://res.cloudinary.com/de5vi67vo/video/upload/v1796810300/video-demo-nexus-shop-01_1_smzivf.mov';
+const VIDEO_POSTER_URL =
+  'https://res.cloudinary.com/de5vi67vo/video/upload/so_1,q_auto,f_auto/v1796810300/video-demo-nexus-shop-01_1_smzivf.jpg';
 
 const problems = [
   {
@@ -193,48 +197,18 @@ const pricingPlans = [
 
           <!-- 16:9 Video Frame -->
           <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0e10]">
-            {VIDEO_SRC ? (
-              <video
-                class="h-full w-full object-cover"
-                src={VIDEO_SRC}
-                controls
-                playsinline
-                preload="metadata"
-              >
-                Browser Anda tidak mendukung pemutar video HTML5.
-              </video>
-            ) : (
-              <div class="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                <div
-                  class="hero-grid pointer-events-none absolute inset-0 opacity-70"
-                  aria-hidden="true"
-                ></div>
-                <div class="relative z-10 flex flex-col items-center">
-                  <div
-                    aria-hidden="true"
-                    class="flex size-16 items-center justify-center rounded-full border border-white/20 bg-white text-neutral-950 shadow-[0_12px_40px_rgba(255,255,255,0.12)] sm:size-20"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="ml-1 size-6 sm:size-7"
-                      fill="currentColor"
-                    >
-                      <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                    </svg>
-                  </div>
-                  <p class="mt-5 font-display text-base font-semibold text-white sm:text-lg">
-                    Video Demo Web Template
-                  </p>
-                  <p class="mt-1.5 max-w-md text-xs leading-relaxed text-neutral-400 sm:text-sm">
-                    Slot video 16:9 siap pakai. Taruh file video di{' '}
-                    <code class="rounded border border-white/12 bg-neutral-900 px-1.5 py-0.5 text-neutral-200">
-                      public/videos/template-demo.mp4
-                    </code>{' '}
-                    lalu isi konstanta <code class="rounded border border-white/12 bg-neutral-900 px-1.5 py-0.5 text-neutral-200">VIDEO_SRC</code>.
-                  </p>
-                </div>
-              </div>
-            )}
+            <video
+              poster={VIDEO_POSTER_URL}
+              class="h-full w-full bg-black object-cover"
+              controls
+              playsinline
+              preload="metadata"
+              controlslist="nodownload"
+            >
+              <source src={VIDEO_MP4_URL} type="video/mp4" />
+              <source src={VIDEO_MOV_URL} type="video/quicktime" />
+              Browser Anda tidak mendukung pemutar video HTML5.
+            </video>
           </div>
         </div>
       </div>
