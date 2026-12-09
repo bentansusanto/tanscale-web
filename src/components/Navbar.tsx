@@ -15,6 +15,9 @@ const navItems: NavItem[] = [
   { label: "FAQ", href: "/#faq" },
 ];
 
+const WHATSAPP_PROJECT_URL =
+  "https://wa.me/6288277450792?text=Halo%20Tanscale%2C%20saya%20ingin%20mulai%20diskusi%20proyek%20untuk%20toko%20saya.";
+
 interface NavbarProps {
   activePath?: string;
 }
@@ -76,7 +79,13 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
         {/* Right CTA */}
         <div className="hidden items-center gap-3 md:flex">
           <Button asChild size="sm" className="h-9 px-5 text-xs font-semibold">
-            <a href="/#kontak">Mulai Proyek</a>
+            <a
+              href={WHATSAPP_PROJECT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Mulai Proyek
+            </a>
           </Button>
         </div>
 
@@ -119,7 +128,12 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
           </ul>
           <div className="mt-3 border-t border-white/10 pt-3">
             <Button asChild className="w-full">
-              <a href="/#kontak" onClick={() => setMobileOpen(false)}>
+              <a
+                href={WHATSAPP_PROJECT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+              >
                 Mulai Proyek
               </a>
             </Button>

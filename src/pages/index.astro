@@ -7,6 +7,8 @@ import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
 const DEMO_URL = 'https://nexus-shop-alpha.vercel.app/';
+const WHATSAPP_URL =
+  'https://wa.me/6288277450792?text=Halo%20Tanscale%2C%20saya%20ingin%20diskusi%20mengenai%20paket%20Tanscale.';
 const VIDEO_MP4_URL =
   'https://res.cloudinary.com/de5vi67vo/video/upload/q_auto,f_auto/v1796810300/video-demo-nexus-shop-01_1_smzivf.mp4';
 const VIDEO_MOV_URL =
@@ -533,7 +535,9 @@ const pricingPlans = [
             </p>
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
-                href="mailto:halo@tanscale.id?subject=Diskusi%20Paket%20Tanscale"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 class={buttonVariants({ size: 'lg' })}
               >
                 Mulai Diskusi Sekarang
