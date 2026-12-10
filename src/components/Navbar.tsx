@@ -33,19 +33,13 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
           href="/"
           className="group inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-white"
         >
-          <span className="flex size-7 items-center justify-center rounded-lg border border-white/15 bg-neutral-900 transition-colors group-hover:border-white/30">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-3.5 text-white"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            >
-              <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" />
-            </svg>
-          </span>
+          <img
+            src="/logo.png"
+            alt=""
+            width={28}
+            height={28}
+            className="size-7 rounded-lg border border-white/15 object-cover transition-colors group-hover:border-white/30"
+          />
           <span className="font-display text-[15px] tracking-[0.04em] uppercase">
             Tanscale
           </span>
